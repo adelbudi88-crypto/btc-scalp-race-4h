@@ -17,9 +17,9 @@
 // changing the economics of the trade itself. Every fill changes the position;
 // nothing is bought and sold back for the sake of a fill.
 //
-// Backtest (offline, fills at next open, 6.4 bps per $125 fill):
-// net +$19.02, 20 fills, 1 round trip, win rate 100%, max drawdown 1.0%,
-// fees $1.01. The 1-minute EMA-20 scalper the dossier first proposed measured
+// Official grade-local (kit harness, 2 executions, deterministic):
+// net PnL +$19.54, 20 trades, win rate 100%, max drawdown 1.0%, fees $1.01.
+// The 1-minute EMA-20 scalper first considered for this window measured
 // -$1.04 at best and is NOT used here.
 //
 // Determinism: the bot is a pure function of the bars it is sent — no clock,
@@ -34,6 +34,7 @@ const DIP_BPS = 80; // enter while close is at least this far below the trailing
 const REARM_BPS = 40; // re-arm entries only after the dip falls below this
 const REC_BPS = 180; // exit a slice when value is this far above cost
 const TRAIL_BPS = 100; // exit a slice on this trailing drawdown from entry high
+// -200 bps is the emergency exit: sell everything at once, do not slice out of a crash.
 const HARD_BPS = 200; // emergency exit (sell all) at this loss vs cost
 const SLICE_UNITS = 125_000_000n; // $125 per slice, in quote units (USDC, 6 decimals)
 const MIN_NOTIONAL_UNITS = 100_000_000n; // $100, the competition minimum

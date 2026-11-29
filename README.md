@@ -19,7 +19,7 @@ Slicing is execution sizing (like a TWAP): it splits one swing trade into $125 f
 
 ## Measured results (dev window)
 
-Offline backtest (fills at the next bar's open, 6.4 bps per $125 fill): **net PnL +$19.02, 20 fills, 1 round trip, win rate 100%, max drawdown 1.0%, fees $1.01.** The 1-minute EMA-20 scalper first considered for this window measured −$1.04 at best and is not used here.
+Official grade-local (kit harness, 2 executions, deterministic): **net PnL +$19.54, 20 trades, win rate 100%, max drawdown 1.0%, fees $1.01.** The 1-minute EMA-20 scalper first considered for this window measured −$1.04 at best and is not used here.
 
 The whole dev profit comes from one large late swing (bars 1159–1421, +307 bps). On the unseen race window the bot only profits if a similar swing occurs; otherwise it sits in cash (dev max drawdown was 1.0%).
 
